@@ -128,7 +128,17 @@ export class MemStorage implements IStorage {
 
   async createParticipant(insertParticipant: InsertParticipant): Promise<Participant> {
     const id = randomUUID();
-    const participant: Participant = { ...insertParticipant, id };
+    const participant: Participant = { 
+      id,
+      firstName: insertParticipant.firstName,
+      lastName: insertParticipant.lastName,
+      email: insertParticipant.email,
+      age: insertParticipant.age,
+      status: insertParticipant.status ?? "active",
+      programmeId: insertParticipant.programmeId ?? null,
+      progressPercent: insertParticipant.progressPercent ?? 0,
+      joinedAt: insertParticipant.joinedAt,
+    };
     this.participants.set(id, participant);
     return participant;
   }
@@ -156,7 +166,15 @@ export class MemStorage implements IStorage {
 
   async createProgramme(insertProgramme: InsertProgramme): Promise<Programme> {
     const id = randomUUID();
-    const programme: Programme = { ...insertProgramme, id };
+    const programme: Programme = { 
+      id,
+      name: insertProgramme.name,
+      description: insertProgramme.description,
+      category: insertProgramme.category,
+      duration: insertProgramme.duration,
+      status: insertProgramme.status ?? "upcoming",
+      participantCount: insertProgramme.participantCount ?? 0,
+    };
     this.programmes.set(id, programme);
     return programme;
   }
@@ -184,7 +202,15 @@ export class MemStorage implements IStorage {
 
   async createResource(insertResource: InsertResource): Promise<Resource> {
     const id = randomUUID();
-    const resource: Resource = { ...insertResource, id };
+    const resource: Resource = { 
+      id,
+      title: insertResource.title,
+      description: insertResource.description,
+      type: insertResource.type,
+      category: insertResource.category,
+      url: insertResource.url ?? null,
+      isFeatured: insertResource.isFeatured ?? false,
+    };
     this.resources.set(id, resource);
     return resource;
   }
@@ -212,7 +238,13 @@ export class MemStorage implements IStorage {
 
   async createProgressEntry(insertEntry: InsertProgressEntry): Promise<ProgressEntry> {
     const id = randomUUID();
-    const entry: ProgressEntry = { ...insertEntry, id };
+    const entry: ProgressEntry = { 
+      id,
+      participantId: insertEntry.participantId,
+      milestone: insertEntry.milestone,
+      notes: insertEntry.notes ?? null,
+      achievedAt: insertEntry.achievedAt,
+    };
     this.progressEntries.set(id, entry);
     return entry;
   }
