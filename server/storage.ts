@@ -3,7 +3,11 @@ import {
   type Participant, type InsertParticipant,
   type Programme, type InsertProgramme,
   type Resource, type InsertResource,
-  type ProgressEntry, type InsertProgressEntry
+  type ProgressEntry, type InsertProgressEntry,
+  type LearningModule, type InsertLearningModule,
+  type ModuleProgress, type InsertModuleProgress,
+  type MockInterview, type InsertMockInterview,
+  type InterviewMessage, type InsertInterviewMessage
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -37,6 +41,27 @@ export interface IStorage {
   // Progress Entries
   getProgressEntries(participantId?: string): Promise<ProgressEntry[]>;
   createProgressEntry(entry: InsertProgressEntry): Promise<ProgressEntry>;
+  
+  // Learning Modules
+  getLearningModules(programmeId?: string): Promise<LearningModule[]>;
+  getLearningModule(id: string): Promise<LearningModule | undefined>;
+  createLearningModule(module: InsertLearningModule): Promise<LearningModule>;
+  
+  // Module Progress
+  getModuleProgress(participantId: string): Promise<ModuleProgress[]>;
+  getModuleProgressByModule(participantId: string, moduleId: string): Promise<ModuleProgress | undefined>;
+  createModuleProgress(progress: InsertModuleProgress): Promise<ModuleProgress>;
+  updateModuleProgress(id: string, progress: Partial<InsertModuleProgress>): Promise<ModuleProgress | undefined>;
+  
+  // Mock Interviews
+  getMockInterviews(participantId?: string): Promise<MockInterview[]>;
+  getMockInterview(id: string): Promise<MockInterview | undefined>;
+  createMockInterview(interview: InsertMockInterview): Promise<MockInterview>;
+  updateMockInterview(id: string, interview: Partial<InsertMockInterview>): Promise<MockInterview | undefined>;
+  
+  // Interview Messages
+  getInterviewMessages(interviewId: string): Promise<InterviewMessage[]>;
+  createInterviewMessage(message: InsertInterviewMessage): Promise<InterviewMessage>;
 }
 
 export class MemStorage implements IStorage {
@@ -45,6 +70,10 @@ export class MemStorage implements IStorage {
   private programmes: Map<string, Programme>;
   private resources: Map<string, Resource>;
   private progressEntries: Map<string, ProgressEntry>;
+  private learningModules: Map<string, LearningModule>;
+  private moduleProgress: Map<string, ModuleProgress>;
+  private mockInterviews: Map<string, MockInterview>;
+  private interviewMessages: Map<string, InterviewMessage>;
 
   constructor() {
     this.users = new Map();
@@ -52,6 +81,10 @@ export class MemStorage implements IStorage {
     this.programmes = new Map();
     this.resources = new Map();
     this.progressEntries = new Map();
+    this.learningModules = new Map();
+    this.moduleProgress = new Map();
+    this.mockInterviews = new Map();
+    this.interviewMessages = new Map();
     
     // Seed with sample data
     this.seedData();
@@ -97,6 +130,46 @@ export class MemStorage implements IStorage {
       { id: "prog-entry-4", participantId: "part-3", milestone: "Portfolio review passed", notes: "Outstanding work, ready for graduation", achievedAt: "2025-01-28" },
     ];
     progressEntries.forEach(e => this.progressEntries.set(e.id, e));
+    
+    // Sample learning modules for Digital Arts Foundation
+    const learningModules: LearningModule[] = [
+      { id: "mod-1", programmeId: "prog-1", title: "Introduction to Digital Art", description: "Overview of digital art tools, software, and creative possibilities", order: 1, estimatedHours: 2, category: "intro" },
+      { id: "mod-2", programmeId: "prog-1", title: "Fundamentals of Digital Drawing", description: "Learn basic drawing techniques using digital tools", order: 2, estimatedHours: 4, category: "core" },
+      { id: "mod-3", programmeId: "prog-1", title: "Color Theory & Digital Palettes", description: "Understanding color theory and creating effective color schemes", order: 3, estimatedHours: 3, category: "core" },
+      { id: "mod-4", programmeId: "prog-1", title: "Layer Management & Composition", description: "Advanced techniques for organizing and composing digital artwork", order: 4, estimatedHours: 4, category: "core" },
+      { id: "mod-5", programmeId: "prog-1", title: "Portfolio Project", description: "Create a complete digital art piece for your portfolio", order: 5, estimatedHours: 6, category: "project" },
+      // Music Production modules
+      { id: "mod-6", programmeId: "prog-2", title: "Introduction to DAWs", description: "Getting started with Digital Audio Workstations", order: 1, estimatedHours: 2, category: "intro" },
+      { id: "mod-7", programmeId: "prog-2", title: "Beat Making Basics", description: "Learn rhythm, drums, and beat patterns", order: 2, estimatedHours: 4, category: "core" },
+      { id: "mod-8", programmeId: "prog-2", title: "Melody & Harmony", description: "Creating melodies and chord progressions", order: 3, estimatedHours: 4, category: "core" },
+      { id: "mod-9", programmeId: "prog-2", title: "Mixing & Mastering", description: "Polish your tracks with professional techniques", order: 4, estimatedHours: 5, category: "advanced" },
+      // Video modules
+      { id: "mod-10", programmeId: "prog-3", title: "Video Editing Fundamentals", description: "Learn the basics of video editing software", order: 1, estimatedHours: 3, category: "intro" },
+      { id: "mod-11", programmeId: "prog-3", title: "Storytelling Through Video", description: "Narrative techniques for visual storytelling", order: 2, estimatedHours: 4, category: "core" },
+      { id: "mod-12", programmeId: "prog-3", title: "Color Grading & Effects", description: "Enhance your videos with professional color grading", order: 3, estimatedHours: 4, category: "advanced" },
+      // Coding modules
+      { id: "mod-13", programmeId: "prog-4", title: "Introduction to Programming", description: "Learn programming concepts with visual tools", order: 1, estimatedHours: 3, category: "intro" },
+      { id: "mod-14", programmeId: "prog-4", title: "Building Interactive Projects", description: "Create games and interactive experiences", order: 2, estimatedHours: 5, category: "core" },
+      { id: "mod-15", programmeId: "prog-4", title: "Web Development Basics", description: "Introduction to HTML, CSS, and JavaScript", order: 3, estimatedHours: 6, category: "core" },
+    ];
+    learningModules.forEach(m => this.learningModules.set(m.id, m));
+    
+    // Sample module progress for existing participants
+    const moduleProgressData: ModuleProgress[] = [
+      { id: "mp-1", participantId: "part-1", moduleId: "mod-1", status: "completed", completedAt: "2025-01-18", score: 95 },
+      { id: "mp-2", participantId: "part-1", moduleId: "mod-2", status: "completed", completedAt: "2025-01-22", score: 88 },
+      { id: "mp-3", participantId: "part-1", moduleId: "mod-3", status: "completed", completedAt: "2025-01-26", score: 92 },
+      { id: "mp-4", participantId: "part-1", moduleId: "mod-4", status: "in_progress", completedAt: null, score: null },
+      { id: "mp-5", participantId: "part-2", moduleId: "mod-6", status: "completed", completedAt: "2025-01-15", score: 85 },
+      { id: "mp-6", participantId: "part-2", moduleId: "mod-7", status: "completed", completedAt: "2025-01-20", score: 90 },
+      { id: "mp-7", participantId: "part-2", moduleId: "mod-8", status: "in_progress", completedAt: null, score: null },
+      { id: "mp-8", participantId: "part-3", moduleId: "mod-1", status: "completed", completedAt: "2024-12-10", score: 98 },
+      { id: "mp-9", participantId: "part-3", moduleId: "mod-2", status: "completed", completedAt: "2024-12-18", score: 95 },
+      { id: "mp-10", participantId: "part-3", moduleId: "mod-3", status: "completed", completedAt: "2024-12-25", score: 94 },
+      { id: "mp-11", participantId: "part-3", moduleId: "mod-4", status: "completed", completedAt: "2025-01-05", score: 96 },
+      { id: "mp-12", participantId: "part-3", moduleId: "mod-5", status: "in_progress", completedAt: null, score: null },
+    ];
+    moduleProgressData.forEach(mp => this.moduleProgress.set(mp.id, mp));
   }
 
   // Users
@@ -247,6 +320,127 @@ export class MemStorage implements IStorage {
     };
     this.progressEntries.set(id, entry);
     return entry;
+  }
+  
+  // Learning Modules
+  async getLearningModules(programmeId?: string): Promise<LearningModule[]> {
+    const modules = Array.from(this.learningModules.values());
+    if (programmeId) {
+      return modules.filter(m => m.programmeId === programmeId).sort((a, b) => a.order - b.order);
+    }
+    return modules.sort((a, b) => a.order - b.order);
+  }
+  
+  async getLearningModule(id: string): Promise<LearningModule | undefined> {
+    return this.learningModules.get(id);
+  }
+  
+  async createLearningModule(insertModule: InsertLearningModule): Promise<LearningModule> {
+    const id = randomUUID();
+    const module: LearningModule = {
+      id,
+      programmeId: insertModule.programmeId,
+      title: insertModule.title,
+      description: insertModule.description,
+      order: insertModule.order ?? 1,
+      estimatedHours: insertModule.estimatedHours ?? 2,
+      category: insertModule.category,
+    };
+    this.learningModules.set(id, module);
+    return module;
+  }
+  
+  // Module Progress
+  async getModuleProgress(participantId: string): Promise<ModuleProgress[]> {
+    return Array.from(this.moduleProgress.values()).filter(mp => mp.participantId === participantId);
+  }
+  
+  async getModuleProgressByModule(participantId: string, moduleId: string): Promise<ModuleProgress | undefined> {
+    return Array.from(this.moduleProgress.values()).find(
+      mp => mp.participantId === participantId && mp.moduleId === moduleId
+    );
+  }
+  
+  async createModuleProgress(insertProgress: InsertModuleProgress): Promise<ModuleProgress> {
+    const id = randomUUID();
+    const progress: ModuleProgress = {
+      id,
+      participantId: insertProgress.participantId,
+      moduleId: insertProgress.moduleId,
+      status: insertProgress.status ?? "not_started",
+      completedAt: insertProgress.completedAt ?? null,
+      score: insertProgress.score ?? null,
+    };
+    this.moduleProgress.set(id, progress);
+    return progress;
+  }
+  
+  async updateModuleProgress(id: string, updates: Partial<InsertModuleProgress>): Promise<ModuleProgress | undefined> {
+    const existing = this.moduleProgress.get(id);
+    if (!existing) return undefined;
+    const updated = { ...existing, ...updates };
+    this.moduleProgress.set(id, updated);
+    return updated;
+  }
+  
+  // Mock Interviews
+  async getMockInterviews(participantId?: string): Promise<MockInterview[]> {
+    const interviews = Array.from(this.mockInterviews.values());
+    if (participantId) {
+      return interviews.filter(i => i.participantId === participantId);
+    }
+    return interviews;
+  }
+  
+  async getMockInterview(id: string): Promise<MockInterview | undefined> {
+    return this.mockInterviews.get(id);
+  }
+  
+  async createMockInterview(insertInterview: InsertMockInterview): Promise<MockInterview> {
+    const id = randomUUID();
+    const interview: MockInterview = {
+      id,
+      participantId: insertInterview.participantId,
+      programmeId: insertInterview.programmeId,
+      roleTitle: insertInterview.roleTitle,
+      status: insertInterview.status ?? "in_progress",
+      overallScore: insertInterview.overallScore ?? null,
+      overallFeedback: insertInterview.overallFeedback ?? null,
+      createdAt: insertInterview.createdAt,
+      completedAt: insertInterview.completedAt ?? null,
+    };
+    this.mockInterviews.set(id, interview);
+    return interview;
+  }
+  
+  async updateMockInterview(id: string, updates: Partial<InsertMockInterview>): Promise<MockInterview | undefined> {
+    const existing = this.mockInterviews.get(id);
+    if (!existing) return undefined;
+    const updated = { ...existing, ...updates };
+    this.mockInterviews.set(id, updated);
+    return updated;
+  }
+  
+  // Interview Messages
+  async getInterviewMessages(interviewId: string): Promise<InterviewMessage[]> {
+    return Array.from(this.interviewMessages.values())
+      .filter(m => m.interviewId === interviewId)
+      .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  }
+  
+  async createInterviewMessage(insertMessage: InsertInterviewMessage): Promise<InterviewMessage> {
+    const id = randomUUID();
+    const message: InterviewMessage = {
+      id,
+      interviewId: insertMessage.interviewId,
+      role: insertMessage.role,
+      content: insertMessage.content,
+      feedback: insertMessage.feedback ?? null,
+      score: insertMessage.score ?? null,
+      createdAt: insertMessage.createdAt,
+    };
+    this.interviewMessages.set(id, message);
+    return message;
   }
 }
 
