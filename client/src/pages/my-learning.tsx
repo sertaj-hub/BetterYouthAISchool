@@ -4,29 +4,32 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { BookOpen, Clock, CheckCircle2, PlayCircle, Lock, Trophy } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
+import { BookOpen, Clock, CheckCircle2, PlayCircle, Lock, Trophy, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { queryClient, apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import type { Participant, Programme, LearningModule, ModuleProgress } from "@shared/schema";
 
 export default function MyLearning() {
   const [selectedParticipantId, setSelectedParticipantId] = useState<string>("part-1");
+  const { toast } = useToast();
 
-  const { data: participants = [] } = useQuery<Participant[]>({
+  const { data: participants = [], isLoading: loadingParticipants } = useQuery<Participant[]>({
     queryKey: ["/api/participants"],
   });
 
-  const { data: participant } = useQuery<Participant>({
+  const { data: participant, isLoading: loadingParticipant } = useQuery<Participant>({
     queryKey: ["/api/participants", selectedParticipantId],
     enabled: !!selectedParticipantId,
   });
 
-  const { data: programme } = useQuery<Programme>({
+  const { data: programme, isLoading: loadingProgramme } = useQuery<Programme>({
     queryKey: ["/api/programmes", participant?.programmeId],
     enabled: !!participant?.programmeId,
   });
 
-  const { data: modules = [] } = useQuery<LearningModule[]>({
+  const { data: modules = [], isLoading: loadingModules } = useQuery<LearningModule[]>({
     queryKey: ["/api/learning-modules", { programmeId: participant?.programmeId }],
     queryFn: async () => {
       if (!participant?.programmeId) return [];
@@ -36,7 +39,7 @@ export default function MyLearning() {
     enabled: !!participant?.programmeId,
   });
 
-  const { data: progress = [] } = useQuery<ModuleProgress[]>({
+  const { data: progress = [], isLoading: loadingProgress } = useQuery<ModuleProgress[]>({
     queryKey: ["/api/module-progress", { participantId: selectedParticipantId }],
     queryFn: async () => {
       const res = await fetch(`/api/module-progress?participantId=${selectedParticipantId}`);
@@ -44,6 +47,8 @@ export default function MyLearning() {
     },
     enabled: !!selectedParticipantId,
   });
+
+  const isLoading = loadingParticipants || loadingParticipant || loadingProgramme || loadingModules || loadingProgress;
 
   const startModuleMutation = useMutation({
     mutationFn: async (moduleId: string) => {
@@ -56,6 +61,10 @@ export default function MyLearning() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/module-progress"] });
+      toast({ title: "Module started", description: "Good luck with your learning!" });
+    },
+    onError: () => {
+      toast({ title: "Error", description: "Failed to start module. Please try again.", variant: "destructive" });
     },
   });
 
@@ -70,6 +79,10 @@ export default function MyLearning() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/module-progress"] });
+      toast({ title: "Module completed!", description: "Well done! Keep up the great work." });
+    },
+    onError: () => {
+      toast({ title: "Error", description: "Failed to complete module. Please try again.", variant: "destructive" });
     },
   });
 
@@ -101,6 +114,31 @@ export default function MyLearning() {
     };
     return colors[category] || "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200";
   };
+
+  if (isLoading) {
+    return (
+      <div className="p-6 space-y-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="text-3xl font-bold">My Learning</h1>
+            <p className="text-muted-foreground">Track your progress and complete learning modules</p>
+          </div>
+          <Skeleton className="h-10 w-[250px]" />
+        </div>
+        <Card>
+          <CardHeader>
+            <Skeleton className="h-6 w-48" />
+            <Skeleton className="h-4 w-96" />
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <Skeleton className="h-3 w-full" />
+            <Skeleton className="h-20 w-full" />
+            <Skeleton className="h-20 w-full" />
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="p-6 space-y-6">

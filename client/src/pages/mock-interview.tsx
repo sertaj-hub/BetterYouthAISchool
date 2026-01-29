@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
+import { Skeleton } from "@/components/ui/skeleton";
 import { 
   MessageCircle, 
   Send, 
@@ -17,10 +18,12 @@ import {
   Trophy,
   TrendingUp,
   AlertCircle,
-  History
+  History,
+  Loader2
 } from "lucide-react";
 import { useState } from "react";
 import { queryClient, apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import type { Participant, Programme, MockInterview, InterviewMessage } from "@shared/schema";
 
 interface InterviewWithMessages extends MockInterview {
@@ -48,22 +51,23 @@ export default function MockInterviewPage() {
     improvements: string[];
     score: number;
   } | null>(null);
+  const { toast } = useToast();
 
-  const { data: participants = [] } = useQuery<Participant[]>({
+  const { data: participants = [], isLoading: loadingParticipants } = useQuery<Participant[]>({
     queryKey: ["/api/participants"],
   });
 
-  const { data: participant } = useQuery<Participant>({
+  const { data: participant, isLoading: loadingParticipant } = useQuery<Participant>({
     queryKey: ["/api/participants", selectedParticipantId],
     enabled: !!selectedParticipantId,
   });
 
-  const { data: programme } = useQuery<Programme>({
+  const { data: programme, isLoading: loadingProgramme } = useQuery<Programme>({
     queryKey: ["/api/programmes", participant?.programmeId],
     enabled: !!participant?.programmeId,
   });
 
-  const { data: interviews = [] } = useQuery<MockInterview[]>({
+  const { data: interviews = [], isLoading: loadingInterviews } = useQuery<MockInterview[]>({
     queryKey: ["/api/mock-interviews", { participantId: selectedParticipantId }],
     queryFn: async () => {
       const res = await fetch(`/api/mock-interviews?participantId=${selectedParticipantId}`);
@@ -72,10 +76,12 @@ export default function MockInterviewPage() {
     enabled: !!selectedParticipantId,
   });
 
-  const { data: activeInterview } = useQuery<InterviewWithMessages>({
+  const { data: activeInterview, isLoading: loadingActiveInterview } = useQuery<InterviewWithMessages>({
     queryKey: ["/api/mock-interviews", activeInterviewId],
     enabled: !!activeInterviewId,
   });
+
+  const isLoading = loadingParticipants || loadingParticipant || loadingProgramme || loadingInterviews;
 
   const startInterviewMutation = useMutation({
     mutationFn: async () => {
@@ -92,6 +98,10 @@ export default function MockInterviewPage() {
       setActiveInterviewId(data.id);
       setLastFeedback(null);
       queryClient.invalidateQueries({ queryKey: ["/api/mock-interviews"] });
+      toast({ title: "Interview started", description: "Good luck with your practice!" });
+    },
+    onError: () => {
+      toast({ title: "Error", description: "Failed to start interview. Please try again.", variant: "destructive" });
     },
   });
 
@@ -111,8 +121,12 @@ export default function MockInterviewPage() {
       });
       if (data.isComplete) {
         setActiveInterviewId(null);
+        toast({ title: "Interview complete!", description: "Check your results below." });
       }
       queryClient.invalidateQueries({ queryKey: ["/api/mock-interviews"] });
+    },
+    onError: () => {
+      toast({ title: "Error", description: "Failed to submit answer. Please try again.", variant: "destructive" });
     },
   });
 
@@ -126,6 +140,10 @@ export default function MockInterviewPage() {
       setActiveInterviewId(null);
       setLastFeedback(null);
       queryClient.invalidateQueries({ queryKey: ["/api/mock-interviews"] });
+      toast({ title: "Interview ended", description: "Your progress has been saved." });
+    },
+    onError: () => {
+      toast({ title: "Error", description: "Failed to end interview. Please try again.", variant: "destructive" });
     },
   });
 
@@ -144,6 +162,43 @@ export default function MockInterviewPage() {
   const averageScore = completedInterviews.length > 0 
     ? Math.round(completedInterviews.reduce((acc, i) => acc + (i.overallScore || 0), 0) / completedInterviews.length)
     : 0;
+
+  if (isLoading) {
+    return (
+      <div className="p-6 space-y-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="text-3xl font-bold">Mock Interviews</h1>
+            <p className="text-muted-foreground">Practice interview skills with AI-powered feedback</p>
+          </div>
+          <Skeleton className="h-10 w-[250px]" />
+        </div>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <Skeleton className="h-6 w-48" />
+              <Skeleton className="h-4 w-72" />
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <Skeleton className="h-10 w-full" />
+              <Skeleton className="h-10 w-full" />
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <Skeleton className="h-6 w-32" />
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-2 gap-4">
+                <Skeleton className="h-24 w-full" />
+                <Skeleton className="h-24 w-full" />
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="p-6 space-y-6">
