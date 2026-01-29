@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* LIGHT MODE */
+/* LIGHT MODE - Vibrant youth-focused theme with purple/teal accents */
 :root {
   --button-outline: rgba(0,0,0, .10);
   --badge-outline: rgba(0,0,0, .05);
@@ -14,80 +14,80 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  --background: red; /*replace with H S L */
+  --background: 0 0% 100%;
 
-  --foreground: red; /*replace with H S L */
+  --foreground: 240 10% 10%;
 
-  --border: red; /*replace with H S L */
+  --border: 240 6% 90%;
 
-  --card: red; /*replace with H S L */
+  --card: 0 0% 99%;
 
-  --card-foreground: red; /*replace with H S L */
+  --card-foreground: 240 10% 10%;
 
-  --card-border: red; /*replace with H S L */
+  --card-border: 240 6% 92%;
 
-  --sidebar: red; /*replace with H S L */
+  --sidebar: 260 30% 97%;
 
-  --sidebar-foreground: red; /*replace with H S L */
+  --sidebar-foreground: 260 20% 25%;
 
-  --sidebar-border: red; /*replace with H S L */
+  --sidebar-border: 260 15% 90%;
 
-  --sidebar-primary: red; /*replace with H S L */
+  --sidebar-primary: 262 83% 58%;
 
-  --sidebar-primary-foreground: red; /*replace with H S L */
+  --sidebar-primary-foreground: 0 0% 100%;
 
-  --sidebar-accent: red; /*replace with H S L */
+  --sidebar-accent: 262 60% 94%;
 
-  --sidebar-accent-foreground: red; /*replace with H S L */
+  --sidebar-accent-foreground: 262 83% 45%;
 
-  --sidebar-ring: red; /*replace with H S L */
+  --sidebar-ring: 262 83% 58%;
 
-  --popover: red; /*replace with H S L */
+  --popover: 0 0% 100%;
 
-  --popover-foreground: red; /*replace with H S L */
+  --popover-foreground: 240 10% 10%;
 
-  --popover-border: red; /*replace with H S L */
+  --popover-border: 240 6% 90%;
 
-  --primary: red; /*replace with H S L */
+  --primary: 262 83% 58%;
 
-  --primary-foreground: red; /*replace with H S L */
+  --primary-foreground: 0 0% 100%;
 
-  --secondary: red; /*replace with H S L */
+  --secondary: 240 5% 96%;
 
-  --secondary-foreground: red; /*replace with H S L */
+  --secondary-foreground: 240 10% 25%;
 
-  --muted: red; /*replace with H S L */
+  --muted: 240 5% 96%;
 
-  --muted-foreground: red; /*replace with H S L */
+  --muted-foreground: 240 5% 45%;
 
-  --accent: red; /*replace with H S L */
+  --accent: 174 72% 40%;
 
-  --accent-foreground: red; /*replace with H S L */
+  --accent-foreground: 0 0% 100%;
 
-  --destructive: red; /*replace with H S L */
+  --destructive: 0 84% 60%;
 
-  --destructive-foreground: red; /*replace with H S L */
+  --destructive-foreground: 0 0% 100%;
 
-  --input: red; /*replace with H S L */
-  --ring: red; /*replace with H S L */
-  --chart-1: red; /*replace with H S L */
-  --chart-2: red; /*replace with H S L */
-  --chart-3: red; /*replace with H S L */
-  --chart-4: red; /*replace with H S L */
-  --chart-5: red; /*replace with H S L */
+  --input: 240 6% 85%;
+  --ring: 262 83% 58%;
+  --chart-1: 262 83% 58%;
+  --chart-2: 174 72% 40%;
+  --chart-3: 43 96% 56%;
+  --chart-4: 328 85% 60%;
+  --chart-5: 200 95% 50%;
 
   --font-sans: 'Inter', sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
   --radius: .5rem; /* 8px */
-  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00); /*replace with H S L */
-  --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00); /*replace with H S L */
-  --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-2xs: 0px 1px 2px 0px rgba(0,0,0, 0.04);
+  --shadow-xs: 0px 1px 3px 0px rgba(0,0,0, 0.06);
+  --shadow-sm: 0px 2px 4px -1px rgba(0,0,0, 0.06), 0px 1px 2px -1px rgba(0,0,0, 0.04);
+  --shadow: 0px 4px 6px -1px rgba(0,0,0, 0.08), 0px 2px 4px -1px rgba(0,0,0, 0.04);
+  --shadow-md: 0px 6px 10px -2px rgba(0,0,0, 0.08), 0px 3px 6px -2px rgba(0,0,0, 0.04);
+  --shadow-lg: 0px 10px 15px -3px rgba(0,0,0, 0.08), 0px 4px 6px -2px rgba(0,0,0, 0.04);
+  --shadow-xl: 0px 20px 25px -5px rgba(0,0,0, 0.08), 0px 10px 10px -5px rgba(0,0,0, 0.04);
+  --shadow-2xl: 0px 25px 50px -12px rgba(0,0,0, 0.15);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
@@ -132,77 +132,77 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  --background: red; /*replace with H S L */
+  --background: 240 10% 6%;
 
-  --foreground: red; /*replace with H S L */
+  --foreground: 0 0% 95%;
 
-  --border: red; /*replace with H S L */
+  --border: 240 6% 18%;
 
-  --card: red; /*replace with H S L */
+  --card: 240 10% 8%;
 
-  --card-foreground: red; /*replace with H S L */
+  --card-foreground: 0 0% 95%;
 
-  --card-border: red; /*replace with H S L */
+  --card-border: 240 6% 15%;
 
-  --sidebar: red; /*replace with H S L */
+  --sidebar: 260 15% 10%;
 
-  --sidebar-foreground: red; /*replace with H S L */
+  --sidebar-foreground: 260 10% 85%;
 
-  --sidebar-border: red; /*replace with H S L */
+  --sidebar-border: 260 10% 18%;
 
-  --sidebar-primary: red; /*replace with H S L */
+  --sidebar-primary: 262 83% 65%;
 
-  --sidebar-primary-foreground: red; /*replace with H S L */
+  --sidebar-primary-foreground: 0 0% 100%;
 
-  --sidebar-accent: red; /*replace with H S L */
+  --sidebar-accent: 262 40% 20%;
 
-  --sidebar-accent-foreground: red; /*replace with H S L */
+  --sidebar-accent-foreground: 262 70% 80%;
 
-  --sidebar-ring: red; /*replace with H S L */
+  --sidebar-ring: 262 83% 65%;
 
-  --popover: red; /*replace with H S L */
+  --popover: 240 10% 8%;
 
-  --popover-foreground: red; /*replace with H S L */
+  --popover-foreground: 0 0% 95%;
 
-  --popover-border: red; /*replace with H S L */
+  --popover-border: 240 6% 18%;
 
-  --primary: red; /*replace with H S L */
+  --primary: 262 83% 65%;
 
-  --primary-foreground: red; /*replace with H S L */
+  --primary-foreground: 0 0% 100%;
 
-  --secondary: red; /*replace with H S L */
+  --secondary: 240 6% 15%;
 
-  --secondary-foreground: red; /*replace with H S L */
+  --secondary-foreground: 0 0% 90%;
 
-  --muted: red; /*replace with H S L */
+  --muted: 240 6% 15%;
 
-  --muted-foreground: red; /*replace with H S L */
+  --muted-foreground: 240 5% 60%;
 
-  --accent: red; /*replace with H S L */
+  --accent: 174 65% 45%;
 
-  --accent-foreground: red; /*replace with H S L */
+  --accent-foreground: 0 0% 100%;
 
-  --destructive: red; /*replace with H S L */
+  --destructive: 0 72% 55%;
 
-  --destructive-foreground: red; /*replace with H S L */
+  --destructive-foreground: 0 0% 100%;
 
   /* Used as the border around inputs. Dark mode: Should be a border that is light enough to have high contrast when rendered on a --card background. More contrast than standard --border */
-  --input: red; /*replace with H S L */
-  --ring: red; /*replace with H S L */
-  --chart-1: red; /*replace with H S L */
-  --chart-2: red; /*replace with H S L */
-  --chart-3: red; /*replace with H S L */
-  --chart-4: red; /*replace with H S L */
-  --chart-5: red; /*replace with H S L */
+  --input: 240 6% 25%;
+  --ring: 262 83% 65%;
+  --chart-1: 262 83% 65%;
+  --chart-2: 174 65% 45%;
+  --chart-3: 43 90% 55%;
+  --chart-4: 328 80% 55%;
+  --chart-5: 200 90% 55%;
 
-  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-2xs: 0px 1px 2px 0px rgba(0,0,0, 0.2);
+  --shadow-xs: 0px 1px 3px 0px rgba(0,0,0, 0.25);
+  --shadow-sm: 0px 2px 4px -1px rgba(0,0,0, 0.25), 0px 1px 2px -1px rgba(0,0,0, 0.2);
+  --shadow: 0px 4px 6px -1px rgba(0,0,0, 0.3), 0px 2px 4px -1px rgba(0,0,0, 0.2);
+  --shadow-md: 0px 6px 10px -2px rgba(0,0,0, 0.3), 0px 3px 6px -2px rgba(0,0,0, 0.2);
+  --shadow-lg: 0px 10px 15px -3px rgba(0,0,0, 0.3), 0px 4px 6px -2px rgba(0,0,0, 0.2);
+  --shadow-xl: 0px 20px 25px -5px rgba(0,0,0, 0.35), 0px 10px 10px -5px rgba(0,0,0, 0.2);
+  --shadow-2xl: 0px 25px 50px -12px rgba(0,0,0, 0.5);
 
 }
 
