@@ -5,7 +5,9 @@ import {
   BookOpen, 
   FolderOpen, 
   Sparkles,
-  Settings
+  Settings,
+  GraduationCap,
+  MessageSquare
 } from "lucide-react";
 import {
   Sidebar,
@@ -25,6 +27,11 @@ const mainNavItems = [
   { title: "Participants", url: "/participants", icon: Users },
   { title: "Programmes", url: "/programmes", icon: BookOpen },
   { title: "Resources", url: "/resources", icon: FolderOpen },
+];
+
+const studentItems = [
+  { title: "My Learning", url: "/my-learning", icon: GraduationCap },
+  { title: "Mock Interview", url: "/mock-interview", icon: MessageSquare },
 ];
 
 const systemItems = [
@@ -62,6 +69,27 @@ export function AppSidebar() {
                     isActive={location === item.url}
                   >
                     <Link href={item.url} data-testid={`link-${item.title.toLowerCase()}`}>
+                      <item.icon className="h-4 w-4" />
+                      <span>{item.title}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Student Portal</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {studentItems.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton 
+                    asChild 
+                    isActive={location === item.url}
+                  >
+                    <Link href={item.url} data-testid={`link-${item.title.toLowerCase().replace(" ", "-")}`}>
                       <item.icon className="h-4 w-4" />
                       <span>{item.title}</span>
                     </Link>

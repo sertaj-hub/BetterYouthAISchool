@@ -11,6 +11,8 @@ import Participants from "@/pages/participants";
 import Programmes from "@/pages/programmes";
 import Resources from "@/pages/resources";
 import Settings from "@/pages/settings";
+import MyLearning from "@/pages/my-learning";
+import MockInterview from "@/pages/mock-interview";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -20,6 +22,8 @@ function Router() {
       <Route path="/participants" component={Participants} />
       <Route path="/programmes" component={Programmes} />
       <Route path="/resources" component={Resources} />
+      <Route path="/my-learning" component={MyLearning} />
+      <Route path="/mock-interview" component={MockInterview} />
       <Route path="/settings" component={Settings} />
       <Route component={NotFound} />
     </Switch>
